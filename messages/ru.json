@@ -120,12 +120,12 @@
       "prepositional": "Луне"
     },
     "Jellyfish Nebula": {
-      "nominative": "Туманность Jellyfish",
-      "genitive": "Туманности Jellyfish",
-      "dative": "Туманности Jellyfish",
-      "accusative": "Туманность Jellyfish",
-      "instrumental": "Туманностью Jellyfish",
-      "prepositional": "Туманности Jellyfish"
+      "nominative": "Туманность Медуза",
+      "genitive": "Туманности Медуза",
+      "dative": "Туманности Медуза",
+      "accusative": "Туманность Медуза",
+      "instrumental": "Туманностью Медуза",
+      "prepositional": "Туманности Медуза"
     }
   },
   "objectTypes": {

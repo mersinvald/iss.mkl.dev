@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# I See Stars
 
-## Getting Started
+[I See Stars](https://iss.mkl.dev) is a bilingual astrophotography catalog: browse photographed objects, their observing sessions, and a timeline of observations.
 
-First, run the development server:
+The site uses Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind CSS, and the Inter font via `next/font`. At build time, `ContentManager` reads YAML with `js-yaml` and validates it with Zod. The client-side `LanguageContext` loads English and Russian UI strings from `messages/en.json` and `messages/ru.json`.
 
-```bash
+## Content
+
+- `content/objects/<id>/index.yaml`: object metadata and translated descriptions.
+- `content/objects/<id>/observations/*.yaml`: individual observing sessions, with equipment, exposures, image filenames, and translated notes.
+- `public/images/<id>/<YYYY-MM-DD>/`: images referenced by the observation files.
+
+## Local development
+
+Use Node.js 20 (as in CI) and npm:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). To check changes and generate the static site:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+`npm run build` exports the site to `out/` using `output: 'export'` in `next.config.ts`. The [GitHub Actions workflow](.github/workflows/nextjs.yml) checks pull requests to `main` and deploys to GitHub Pages on pushes to `main` or manual dispatch. The custom domain `iss.mkl.dev` is configured in the repository's Pages settings and via a DNS CNAME; the Actions deployment does not need a `CNAME` file in the repository.

@@ -1,50 +1,5 @@
 import { z } from "zod";
 
-// Configuration for cloud storage
-export const storageConfigSchema = z.object({
-  cdnDomain: z.string().url(),
-  b2Bucket: z.string(),
-  imageSizes: z.object({
-    preview: z.object({
-      width: z.number(),
-      height: z.number(),
-      quality: z.number()
-    }),
-    publish: z.object({
-      maxWidth: z.number(),
-      quality: z.number()
-    })
-  })
-});
-
-// Modified image schema for cloud storage
-export const imageFileSchema = z.object({
-  filename: z.string(), // Base filename without path
-  metadata: z.object({
-    width: z.number(),
-    height: z.number(),
-    fileSize: z.number(),
-    format: z.string(),
-    takenAt: z.string().datetime().optional(),
-    exposure: z.number().optional(),
-    iso: z.number().optional(),
-    focalLength: z.number().optional(),
-    telescope: z.string().optional()
-  }),
-  urls: z.object({
-    preview: z.string(), // CDN URL for preview
-    publish: z.string(),    // CDN URL for web size
-    full: z.string().optional(), // CDN URL for full size
-    raw: z.string().optional() // Direct B2 URL for raw file
-  }),
-  storageKeys: z.object({
-    preview: z.string(), // B2 key for preview
-    publish: z.string(),    // B2 key for web size
-    full: z.string().optional(), // CDN URL for full size
-    raw: z.string().optional() // B2 key for raw file
-  })
-});
-
 export const coordinatesSchema = z.object({
   rightAscension: z.string(),
   declination: z.string()
@@ -124,6 +79,10 @@ export const observationSchema = z.object({
       bayerpat: z.string().optional()
     }))
   }),
+  processing: z.object({
+    drizzle: z.string().optional(),
+    software: z.string().optional()
+  }).passthrough().optional(),
   processingDetails: z.string().optional(),
   translations: z.record(z.string(), translationSchema)
 });
@@ -156,8 +115,6 @@ export const objectSchema = z.object({
 });
 
 // Export types for use in components
-export type StorageConfig = z.infer<typeof storageConfigSchema>;
-export type ImageFile = z.infer<typeof imageFileSchema>;
 export type Coordinates = z.infer<typeof coordinatesSchema>;
 export type Equipment = z.infer<typeof equipmentSchema>;
 export type Translation = z.infer<typeof translationSchema>;
